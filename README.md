@@ -31,6 +31,10 @@
 
 ## 開発する
 
+### GitHub Pages を有効にする
+
+このリポジトリを初めて公開するときだけ、GitHubの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選んでください。その後 `main` にpushすると、`.github/workflows/deploy-pages.yml` がビルドと公開を行います。公開先は `https://yurarara23.github.io/siomitudoki/` です。
+
 Node.js 22.12 以降と npm を使います。
 
 ```sh
