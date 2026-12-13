@@ -6,7 +6,10 @@ export const entries=[
   {name:'桟橋の汽笛',hint:'坂を海まで下りて、桟橋の先まで歩いてみよう。',text:'船がぼうっと鳴いた。ぼくもまねしたら、すぐそばのカモメがびっくりした。'},
   {name:'モンシロチョウ',hint:'坂の上、バス停の近くに白い羽がひらひら。近づいて網を振ろう。',text:'白い花びらが風にさからってる。よく見たらチョウだった。'},
   {name:'アゲハチョウ',hint:'神社へ曲がる十字路のあたり。黄色と黒の大きな羽を探そう。',text:'羽のすみっこに青い点々があった。こんなにきれいな色、絵の具で作れるかな。'},
-  {name:'アカトンボ',hint:'海が近くなる坂の下。赤いトンボが空中で止まったらチャンス。',text:'赤いしっぽが空にぴたりと止まった。ぼくも息を止めて、そっと網をふった。'}
+  {name:'アカトンボ',hint:'海が近くなる坂の下。赤いトンボが空中で止まったらチャンス。',text:'赤いしっぽが空にぴたりと止まった。ぼくも息を止めて、そっと網をふった。'},
+  {name:'ラムネ',hint:'坂を下った右手の駄菓子屋「みお屋」で。',text:'ポンッとビー玉を押しこむと、しゅわしゅわがあふれた。のみほしたら、びんの中でビー玉がカランと鳴った。'},
+  {name:'当たりつきアイス',hint:'みお屋のアイスケース。五十円。',text:'ソーダ味のアイス。とけるのと競争しながら食べた。棒に「あたり」の文字がないか、毎回どきどきする。'},
+  {name:'いちごのかき氷',hint:'となり町、汐見浜の海の家で。',text:'シャクシャク、いちごのシロップ。頭がキーンとして、海を見ながら目をつむった。'}
 ]
 
 function wingTexture(id){
@@ -144,7 +147,7 @@ export function makeSummer(scene,world){
     spark.instanceMatrix.needsUpdate=true
     audio.update(t,dt,state,speed)
   }
-  return {update,nearest,target,catch:capture,unlock:audio.unlock,sound:audio.sound,play:audio.play}
+  return {update,nearest,target,catch:capture,unlock:audio.unlock,sound:audio.sound,play:audio.play,core:audio.core}
 }
 
 
@@ -292,11 +295,12 @@ function makeAudio(){
     if(!ctx||!enabled||dt<=0)return
     const coast=THREE.MathUtils.smoothstep(-state.z,17,44)
     const now=ctx.currentTime
-    surf.gain.setTargetAtTime(.013+coast*(.135+.073*Math.sin(1.36*t)),now,.37)
-    breeze.gain.setTargetAtTime(.014+coast*(.029+.024*Math.sin(1.36*t-.64)),now,.43)
+    const inside=state.zone==='tunnel'?0:1
+    surf.gain.setTargetAtTime(inside*(.013+coast*(.135+.073*Math.sin(1.36*t))),now,.37)
+    breeze.gain.setTargetAtTime(inside*(.014+coast*(.029+.024*Math.sin(1.36*t-.64))),now,.43)
     if(t>=cicadaAt){
       const f=4150+Math.random()*1020
-      const level=(1-coast*.81)*(.041+Math.random()*.021)
+      const level=(1-coast*.81)*(.041+Math.random()*.021)*(1-THREE.MathUtils.smoothstep(state.minutes,960,1040))*(state.zone==='tunnel'?0:1)
       // A rising train of pulses folds into one long, falling trill.
       for(let j=0;j<7;j++){
         const delay=j*.146
@@ -305,7 +309,7 @@ function makeAudio(){
       wash(f+830,12,level*.95,1.56,.18,.97,f*.87)
       cicadaAt=t+1.56+Math.random()*2.9
     }
-    if(t>=birdAt){
+    if(t>=birdAt&&state.zone!=='tunnel'&&state.minutes<1050){
       const f=1480+Math.random()*780
       note(f,.034,.28,0,f*1.47,.058)
       note(f*1.38,.03,.23,.22,f*.94,.042)
@@ -313,11 +317,12 @@ function makeAudio(){
       birdAt=t+4.2+Math.random()*8
     }
     if(speed>.19&&t>=stepAt){
-      const wood=state.z< -41.6
+      const wood=state.z< -41.6&&state.zone==='town'
       note(wood?181:115,.089*speed,.154,0,wood?127:64)
       wash(wood?720:1570,1.15,.133*speed,.146,.009,0,514)
       stepAt=t+Math.PI/(5+8*speed)
     }
   }
-  return {unlock,sound,play,update}
+  const core={get ctx(){return ctx},get master(){return master},get noise(){return noise},get enabled(){return enabled},note,wash,filtered,envelope}
+  return {unlock,sound,play,update,core}
 }
