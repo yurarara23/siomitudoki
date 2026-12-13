@@ -197,3 +197,84 @@ article small {font-size:12px;color:#426c74}
   #fishing-status strong {font-size:18px}
   #fishing-status small {font-size:12px}
 }
+
+/* Summer errands: goal, purse, marble lens */
+#goal {position:absolute;top:calc(var(--my) + 108px);left:var(--mx);max-width:min(340px,40vw);padding:.6em .9em .66em;border-left:3px solid #ffd266;
+  background:linear-gradient(90deg,#14304ab8,#14304a00);font:700 clamp(13px,1vw,17px)/1.55 var(--mincho);letter-spacing:.06em;filter:var(--shade)}
+#goal small {display:block;font:600 .72em var(--sans);color:#ffe199;letter-spacing:.2em;margin-bottom:.15em}
+nav .purse b {font:bold 1em Georgia,serif;letter-spacing:.04em}
+#marble.on i {background:radial-gradient(ellipse,#5fc6ffaa 56%,#2d79a9cc 70%,transparent 71%);box-shadow:0 0 22px #8be3ff}
+#lens {position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,transparent 34%,#3a8cd622 46%,#123c6acc 66%,#06142aee 80%);mix-blend-mode:normal;animation:lensIn .5s ease-out}
+#lens:after {content:"";position:absolute;left:37%;top:22%;width:12vmin;height:5vmin;border-radius:50%;background:#ffffff22;transform:rotate(-24deg);filter:blur(6px)}
+@keyframes lensIn {from{opacity:0;transform:scale(1.25)}}
+#hud.lensing .play {background:none}
+
+/* Talk box */
+#talk {position:absolute;left:50%;bottom:max(5vh,20px);transform:translateX(-50%);width:min(760px,92vw);min-height:128px;pointer-events:auto;cursor:pointer;
+  background:#fffbea;color:var(--ink);border-radius:10px 14px 12px 8px;padding:30px 30px 22px;box-shadow:0 4px #e4cea4,0 6px #865339,0 12px 30px #0a1f3366;
+  font:600 clamp(15px,1.25vw,19px)/1.85 var(--mincho);letter-spacing:.07em;animation:talkIn .25s ease-out}
+@keyframes talkIn {from{opacity:0;transform:translate(-50%,10px)}}
+#talk .who {position:absolute;top:-16px;left:22px;background:#38646c;color:#fff7df;padding:4px 16px 5px;border-radius:6px 9px 7px 5px;font-size:.88em;letter-spacing:.14em}
+#talk.mio {background:#f1f6ff;box-shadow:0 4px #b9c9e4,0 6px #4c5f86,0 12px 30px #0a1f3388}
+#talk.mio .who {background:#5a6ea8}
+#talk p {margin:0;min-height:3.7em;white-space:pre-wrap}
+#talk .more {position:absolute;right:20px;bottom:10px;font-style:normal;font-size:12px;color:#b3482c;animation:bob 1s infinite}
+@keyframes bob {50%{transform:translateY(3px)}}
+#talk .choices {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#talk .choices:empty {display:none}
+#talk .choices button {background:#38646c;color:#fff7df;padding:.45em 1em;border-radius:5px 8px 6px 7px;font:600 .9em var(--sans);letter-spacing:.06em}
+#talk .choices button:hover {background:#b3482c}
+#talk .choices kbd {font-size:.8em;margin-right:.5em;background:#fff2;padding:.15em .4em}
+
+/* Train ride, fade and ending */
+#ride {position:absolute;inset:0;background:#2a2016;display:grid;place-items:center;pointer-events:auto;animation:fadeIn .4s}
+#ride .window {position:relative;width:min(640px,86vw);aspect-ratio:16/9;overflow:hidden;border-radius:18px;box-shadow:inset 0 0 0 14px #6d5236,0 0 0 4px #3d2c1c}
+#ride .sky {position:absolute;inset:0;background:linear-gradient(#7fc4ea,#d9f1ff 62%)}
+#ride .sea {position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(90deg,#3d9bc4 0 60px,#4aa8cf 60px 90px);animation:slide 1.6s linear infinite}
+#ride .poles {position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 300px,#3a3024 300px 308px,transparent 308px 600px);animation:slide .7s linear infinite}
+#ride .poles:before {content:"";position:absolute;left:0;right:0;top:22%;border-top:2px solid #3a3024aa}
+#ride .frame {position:absolute;inset:0;border-top:22px solid #8a6a46;border-bottom:30px solid #8a6a46}
+#ride p {position:absolute;bottom:12%;color:#f6ead2;font:700 20px var(--mincho);letter-spacing:.3em;animation:rock .5s infinite alternate}
+@keyframes slide {to{background-position:-600px 0}}
+@keyframes rock {to{transform:translateY(2px)}}
+@keyframes fadeIn {from{opacity:0}}
+#fade {position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#ending {position:absolute;inset:0;display:grid;place-items:center;background:#000a;animation:fadeIn 3s;pointer-events:auto}
+#ending.white {background:#fffdf3;transition:background 3s}
+#ending p {color:#5a6ea8;font:700 clamp(22px,2.6vw,36px)/2 var(--mincho);letter-spacing:.3em;text-align:center;animation:fadeIn 3s}
+#ending small {display:block;font:600 13px var(--sans);letter-spacing:.2em;color:#8a96b8}
+
+/* Notebook: errands, belongings, mystery book */
+.tabs button {padding:9px 14px;letter-spacing:.1em}
+.quests ul,.bag ul {list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.quests li {position:relative;padding:8px 10px 8px 12px;border-left:3px solid #d8432c;background:#fff3cf8a;border-radius:0 6px 6px 0}
+.quests li.done {border-color:#9aa;opacity:.62}
+.quests li.ready {border-color:#2e8a5a;background:#dff3dc9a}
+.quests li b {font:700 15px var(--mincho)}
+.quests li small {margin-left:.8em;font-size:11px;color:#6a7a7a}
+.quests li p {margin:3px 0 0;font-size:13px;line-height:1.6}
+.quests li i {position:absolute;right:8px;top:8px;font-style:normal;font-size:11px;color:#b3482c}
+.quests li.done i {color:#678}
+.quests li.ready i {color:#2e8a5a}
+.sheets.quests>section {max-height:520px;overflow:auto}
+.bag li {display:grid;gap:2px}
+.bag li b {font:700 14px var(--mincho)}
+.purse-line {display:flex;align-items:center;gap:8px}
+.purse-line svg {width:26px}
+.stamps.four {grid-template-columns:repeat(4,1fr);margin-top:14px}
+.stamps.four svg {width:min(56px,6.5vw)}
+.kakera {font:700 15px var(--mincho);color:#5a6ea8;letter-spacing:.2em;margin-top:14px}
+#fushigi h3 {text-align:center}
+#fushigi small {display:block;text-align:center}
+.memory {color:#5a6ea8;font:700 14px/1.8 var(--mincho);border-top:1px dashed #5a6ea877;padding-top:8px}
+.bang {display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;background:#d8432c;color:#fff;font-size:.8em}
+.dot {display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#5a8a6a;border:1.5px solid #fff}
+@media (max-width:700px) {
+  #goal {top:auto;bottom:calc(var(--my) + 130px);left:50%;transform:translateX(-50%);max-width:88vw;width:max-content;text-align:center;border-left:0;background:#14304ab8;border-radius:10px}
+  #talk {padding:24px 18px 18px;min-height:110px}
+  .tabs {left:2%;gap:2px}
+  .tabs button {padding:7px 8px;font-size:12px;letter-spacing:.02em}
+  .stamps.four svg {width:40px}
+}
+#hud.talking #prompt,#hud.talking .tools,#hud.talking .hints,#hud.talking #pad,#hud.talking #goal {visibility:hidden}

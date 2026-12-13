@@ -17,8 +17,12 @@ export function makeWorld(scene) {
   const pick=arr=>arr[Math.floor(random()*arr.length)]
   const blocks=[]
   function block(x,z,w,d){blocks.push([x,z,w*.5+.24,d*.5+.24])}
+  // The dagashi shop takes one lot; two houses make way for the tunnel hill.
+  const SHOP=10, buried=new Set([21,22])
+  const overrides=[]
   function canWalk(x,z){
-    if(Math.abs(x)>32 || z>28 || z< -49.57 || (z< -41.64 && Math.abs(x)>2.37))return false
+    if(Math.abs(x)>32 || (z>28 && !(Math.abs(x)<2.1 && z<29.75)) || z< -49.57 || (z< -41.64 && Math.abs(x)>2.37))return false
+    if(z< -39.45 && z> -41.64 && Math.abs(x)>1.6)return false
     if(z>3.8 && z<28 && Math.abs(x-road(z)+3.85)<.55)return false
     if(z> -6.25 && z<25 && Math.abs(x-road(z)-2.67)<.38)return false
     for(const [u,v,w,d] of blocks) if(Math.abs(x-u)<w && Math.abs(z-v)<d)return false
@@ -26,6 +30,10 @@ export function makeWorld(scene) {
   }
   function place(x,z){
     if(z<=-41.65 && Math.abs(x)<3)return '海辺の桟橋'
+    if(z>26.2 && Math.abs(x)<5)return '潮見隧道'
+    if(z< -36.3 && x> -29 && x< -15)return '潮待ち駅'
+    if(z< -38.6 && Math.abs(x)<3)return '踏切'
+    if(x>1.5 && x<9 && z< -9 && z> -17.2)return '駄菓子 みお屋'
     if(z<-36)return '潮風通り'
     if(x<-7 && Math.abs(z)<7)return '風待神社'
     if(x>8 && z>1)return 'ひまわり丘'
@@ -81,6 +89,7 @@ export function makeWorld(scene) {
   }
   function height(x,z){
     if(z<-41.8)return 1.31
+    for(const o of overrides)if(x>o[0]&&x<o[1]&&z>o[2]&&z<o[3])return o[4](x,z)
     return ground(x,z)+.024
   }
   // Build small repeated architectural parts as instanced meshes.
@@ -289,7 +298,8 @@ export function makeWorld(scene) {
   }
   scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(wires),new THREE.LineBasicMaterial({color:0x32383d})))
   houses.forEach(([x,z,s,q],i)=>{
-    town.house(x,lots[i][2],z,q*PI/2,i+3,s)
+    if(buried.has(i))return
+    if(i!==SHOP)town.house(x,lots[i][2],z,q*PI/2,i+3,s)
     block(x,z,2*lots[i][3]+.66,2*lots[i][4]+.66)
   })
 
@@ -500,8 +510,8 @@ export function makeWorld(scene) {
     }
   }
   // Place foundation stones and hedges along the slopes, keeping doors clear.
-  for(const [x,z,y,w,d] of lots){
-    if(Math.abs(x)>34 || z>28)continue
+  for(const [i,[x,z,y,w,d]] of lots.entries()){
+    if(Math.abs(x)>34 || z>28 || i===SHOP)continue
     box(0x868474,x,y-.49,z,2*w+.08,1.26,2*d+.08)
     for(const s of [-1,1])for(let j=-3;j<=3;j++){
       const u=x+j*.97,v=z+s*(d+.58)
@@ -527,5 +537,7 @@ export function makeWorld(scene) {
   }
   shapes.clear()
   scene.add(town.finish(),grove.finish())
-  return {height,canWalk,road,sites,place,update:grove.update}
+  return {height,canWalk,road,sites,place,update:grove.update,ground,grade,block,
+    shop:{x:houses[SHOP][0],z:houses[SHOP][1],y:lots[SHOP][2]},
+    addHeight(x1,x2,z1,z2,fn){overrides.push([x1,x2,z1,z2,fn])}}
 }
